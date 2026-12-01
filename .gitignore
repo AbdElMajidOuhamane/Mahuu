@@ -1,0 +1,24 @@
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Logs & temporary files
+*.log
+*.tmp
+
+# Environment & secrets
+.env
+.env.*
+
+# Mahuu runtime data (allow project AGENTS.md and skills)
+.mahuu/
+!.mahuu/AGENTS.md
+!.mahuu/skills/
+!.mahuu/skills/**
+
+# SQLite databases & WAL files
+*.db
+*.db-shm
+*.db-wal

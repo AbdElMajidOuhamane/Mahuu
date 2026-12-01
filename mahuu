@@ -1,0 +1,28 @@
+#!/bin/sh
+set -eu
+
+# Resolve script directory even when invoked via symlink or relative path
+SELF="$0"
+if command -v readlink >/dev/null 2>&1; then
+  RESOLVED="$(readlink "$SELF" 2>/dev/null || true)"
+  if [ -n "$RESOLVED" ]; then
+    case "$RESOLVED" in
+      /*) SELF="$RESOLVED" ;;
+      *) SELF="$(dirname "$SELF")/$RESOLVED" ;;
+    esac
+  fi
+fi
+SCRIPT_DIR="$(cd "$(dirname "$SELF")" && pwd)"
+
+if ! command -v ff >/dev/null 2>&1; then
+  printf 'mahuu: Fairyfly (ff) not found on PATH. Install Fairyfly globally first.\n' >&2
+  exit 1
+fi
+
+if [ -n "${MAHUU_FF_FLAGS:-}" ]; then
+  # shellcheck disable=SC2086
+  exec ff "$SCRIPT_DIR/src/cli.js" $MAHUU_FF_FLAGS "$@"
+else
+  exec ff "$SCRIPT_DIR/src/cli.js" \
+    --allow-read --allow-write --allow-net --allow-env --allow-run --max-heap=256MB "$@"
+fi
